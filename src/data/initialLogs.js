@@ -1,13 +1,13 @@
 export const INITIAL_LOGS = [
   {
-    "id": "log-20261202-53",
+    "id": "log-20261202-52",
     "date": "2026-12-02",
-    "title": "Cross-Portal Verification & Lead/Submission Export",
+    "title": "Cross-Portal Production Health & Supabase Sync Verification",
     "project": "A5A Assessment",
     "category": "Code Review & Testing",
-    "hours": 2.0,
+    "hours": 1.5,
     "status": "Completed",
-    "description": "• Verified live Vercel deployments for a5-assessment and a5a-meta-whatsapp and exported consolidated reports",
+    "description": "• Verified live Vercel deployments, Supabase sync, and Meta webhook health across a5-assessment and a5a-meta-whatsapp",
     "blockers": "",
     "links": [
       {
@@ -21,14 +21,14 @@ export const INITIAL_LOGS = [
     ]
   },
   {
-    "id": "log-20261201-52",
+    "id": "log-20261201-51",
     "date": "2026-12-01",
     "title": "Executed 'Seminar campaign 1 resend' via Failed Resend Hub",
     "project": "A5A Meta WhatsApp",
     "category": "Deployment / Ops",
     "hours": 2.0,
     "status": "Completed",
-    "description": "• Ran 'Seminar campaign 1 resend' (seminar_updated) targeting previously undelivered contacts and processed replies",
+    "description": "• Ran 'Seminar campaign 1 resend' (seminar_updated) targeting previously undelivered contacts and verified retry delivery statuses",
     "blockers": "",
     "links": [
       {
@@ -42,14 +42,14 @@ export const INITIAL_LOGS = [
     ]
   },
   {
-    "id": "log-20261130-51",
+    "id": "log-20261130-50",
     "date": "2026-11-30",
-    "title": "Executed 'CSE SEMINAR 2' & Isolated Failed Contacts for Resend",
+    "title": "Executed 'CSE SEMINAR 2' & Diagnosed Failed Deliveries for Resend",
     "project": "A5A Meta WhatsApp",
     "category": "Deployment / Ops",
     "hours": 2.0,
     "status": "Completed",
-    "description": "• Launched 'CSE SEMINAR 2' (seminar_updated) and identified failed deliveries for Dec 1 resend",
+    "description": "• Launched 'CSE SEMINAR 2' (seminar_updated) and inspected failed error codes in Resend Hub ahead of Dec 1 retry",
     "blockers": "",
     "links": [
       {
@@ -63,14 +63,14 @@ export const INITIAL_LOGS = [
     ]
   },
   {
-    "id": "log-20261128-50",
+    "id": "log-20261128-49",
     "date": "2026-11-28",
-    "title": "Executed 'CSE SEMINAR 1' Broadcast & Department Lead Follow-up",
+    "title": "Executed 'CSE SEMINAR 1' Broadcast & Delivery Webhook Check",
     "project": "A5A Meta WhatsApp",
     "category": "Deployment / Ops",
     "hours": 2.0,
     "status": "Completed",
-    "description": "• Launched 'CSE SEMINAR 1' (seminar_updated) targeting CSE student cohorts and handled WhatsApp replies",
+    "description": "• Launched 'CSE SEMINAR 1' (seminar_updated) and verified Meta Graph API delivery & webhook status logs",
     "blockers": "",
     "links": [
       {
@@ -84,7 +84,7 @@ export const INITIAL_LOGS = [
     ]
   },
   {
-    "id": "log-20261126-49",
+    "id": "log-20261126-48",
     "date": "2026-11-26",
     "title": "Launched 'SEMINAR CAMPAGAIN4' with Updated Template (seminar_updated)",
     "project": "A5A Meta WhatsApp",
@@ -92,27 +92,6 @@ export const INITIAL_LOGS = [
     "hours": 2.0,
     "status": "Completed",
     "description": "• Dispatched 'SEMINAR CAMPAGAIN4' using newly approved 'seminar_updated' template and verified Queued/Delivered stats",
-    "blockers": "",
-    "links": [
-      {
-        "label": "GitHub Repo",
-        "url": "https://github.com/ragulviswanathan02/a5a-meta-whatsapp"
-      },
-      {
-        "label": "Live Portal",
-        "url": "https://a5a-meta-whatsapp.vercel.app"
-      }
-    ]
-  },
-  {
-    "id": "log-20261125-48",
-    "date": "2026-11-25",
-    "title": "Seminar Lead Qualification & College CSV Reporting",
-    "project": "A5A Meta WhatsApp",
-    "category": "Code Review & Testing",
-    "hours": 2.0,
-    "status": "Completed",
-    "description": "• Reviewed and qualified seminar registrants across target colleges and exported CSV reports",
     "blockers": "",
     "links": [
       {
@@ -212,12 +191,12 @@ export const INITIAL_LOGS = [
   {
     "id": "log-20261121-43",
     "date": "2026-11-21",
-    "title": "Launched 'Seminar campagain 1' Broadcast & Monitored Registrations",
+    "title": "Launched 'Seminar campagain 1' Broadcast & Verified /seminar Ingestion",
     "project": "A5A Meta WhatsApp",
     "category": "Deployment / Ops",
     "hours": 2.0,
     "status": "Completed",
-    "description": "• Executed 'Seminar campagain 1' (seminar_template) and monitored incoming /seminar registrations",
+    "description": "• Executed 'Seminar campagain 1' (seminar_template) and verified live /seminar form-to-Supabase sync",
     "blockers": "",
     "links": [
       {
@@ -227,18 +206,22 @@ export const INITIAL_LOGS = [
       {
         "label": "Live Portal",
         "url": "https://a5a-meta-whatsapp.vercel.app"
+      },
+      {
+        "label": "Seminar (/seminar)",
+        "url": "https://a5a-meta-whatsapp.vercel.app/seminar"
       }
     ]
   },
   {
     "id": "log-20261120-42",
     "date": "2026-11-20",
-    "title": "Seminar Campaign Audience Prep & Queue UI Planning",
+    "title": "Meta Queue Lifecycle & Broadcast Analytics UI Architecture",
     "project": "A5A Meta WhatsApp",
     "category": "Meeting & Planning",
     "hours": 2.0,
     "status": "Completed",
-    "description": "• Prepared segmented student/college contact lists for Seminar Campaigns 1–3\n• Reviewed webhook queue tracking feedback and scoped Broadcast History & Analytics tab split",
+    "description": "• Reviewed webhook queue tracking edge cases from initial seminar runs\n• Scoped Broadcast History vs. Analytics tab split and dedicated Queued column",
     "blockers": "",
     "links": [
       {
@@ -355,7 +338,7 @@ export const INITIAL_LOGS = [
     "category": "Deployment / Ops",
     "hours": 1.5,
     "status": "Completed",
-    "description": "• Dispatched 'Campagain 5' (a5a_campaign_v2) and processed inbound replies in Command Center",
+    "description": "• Dispatched 'Campagain 5' (a5a_campaign_v2) and verified webhook delivery status callbacks",
     "blockers": "",
     "links": [
       {
@@ -392,12 +375,12 @@ export const INITIAL_LOGS = [
   {
     "id": "log-20261113-35",
     "date": "2026-11-13",
-    "title": "Seminar Outreach Planning & 'seminar_template' Submission",
+    "title": "Seminar Portal Scoping & 'seminar_template' Meta Submission",
     "project": "A5A Meta WhatsApp",
     "category": "Meeting & Planning",
     "hours": 2.0,
     "status": "Completed",
-    "description": "• Planned college seminar registration flow and curated target engineering colleges list\n• Drafted and submitted 'seminar_template' to Meta for approval",
+    "description": "• Scoped /seminar registration route and Supabase form_leads integration\n• Drafted and submitted 'seminar_template' to Meta for approval",
     "blockers": "",
     "links": [
       {
@@ -434,12 +417,12 @@ export const INITIAL_LOGS = [
   {
     "id": "log-20261111-33",
     "date": "2026-11-11",
-    "title": "Executed 'campagin 3' WhatsApp Broadcast & Lead Triage",
+    "title": "Executed 'campagin 3' WhatsApp Broadcast & Delivery Monitoring",
     "project": "A5A Meta WhatsApp",
     "category": "Deployment / Ops",
     "hours": 1.5,
     "status": "Completed",
-    "description": "• Dispatched 'campagin 3' (a5a_campaign_v2) and checked delivery/read conversion rates",
+    "description": "• Dispatched 'campagin 3' (a5a_campaign_v2) and verified Meta webhook delivery receipts",
     "blockers": "",
     "links": [
       {
@@ -581,12 +564,12 @@ export const INITIAL_LOGS = [
   {
     "id": "log-20261106-26",
     "date": "2026-11-06",
-    "title": "Diwali Campaign Media Prep, Contact List Segmentation & Lead Follow-up",
+    "title": "Diwali Campaign Media Upload & Template Payload Validation",
     "project": "A5A Meta WhatsApp",
     "category": "Deployment / Ops",
-    "hours": 2.0,
+    "hours": 1.5,
     "status": "Completed",
-    "description": "• Followed up on Meta_Campaign_1_455 responses in Leads Command Center\n• Prepared Diwali campaign media header and contact batches for Nov 7 test & launch",
+    "description": "• Uploaded and verified Diwali promotional media asset via Meta Media API\n• Validated campaign broadcast batch payloads ahead of Nov 7 test & launch",
     "blockers": "",
     "links": [
       {
@@ -644,12 +627,12 @@ export const INITIAL_LOGS = [
   {
     "id": "log-20261103-23",
     "date": "2026-11-03",
-    "title": "Executed 'Meta_Campaign_1_455' Broadcast & Monitored Inbound Leads",
+    "title": "Executed 'Meta_Campaign_1_455' Broadcast & Webhook Pipeline Check",
     "project": "A5A Meta WhatsApp",
     "category": "Deployment / Ops",
     "hours": 2.0,
     "status": "Completed",
-    "description": "• Launched Meta_Campaign_1_455 using approved template a5a_campaign_v2 via Developer HQ\n• Monitored delivery/read webhook events and triaged initial inbound replies",
+    "description": "• Launched Meta_Campaign_1_455 using approved template a5a_campaign_v2 via Developer HQ\n• Verified live Meta delivery and read webhook status ingestion",
     "blockers": "",
     "links": [
       {
@@ -665,12 +648,12 @@ export const INITIAL_LOGS = [
   {
     "id": "log-20261102-22",
     "date": "2026-11-02",
-    "title": "Prepared & Cleaned Audience Contact List (455 Contacts) for Campaign 1",
+    "title": "Campaign 1 Payload Formatting & Broadcaster Validation (455 Contacts)",
     "project": "A5A Meta WhatsApp",
     "category": "Deployment / Ops",
     "hours": 1.0,
     "status": "Completed",
-    "description": "• Formatted and validated 455 target contact numbers for Meta_Campaign_1_455 broadcast",
+    "description": "• Formatted and validated 455 E.164 phone payloads for Meta Cloud API Campaign 1 broadcaster",
     "blockers": "",
     "links": [
       {
