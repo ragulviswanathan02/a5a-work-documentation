@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react';
+import * as XLSX from 'xlsx';
 import { 
   INITIAL_LOGS, 
   CATEGORIES, 
@@ -26,6 +27,7 @@ import {
   Code2, 
   Layers, 
   FileText,
+  FileSpreadsheet,
   X,
   Sparkles,
   RefreshCw
@@ -322,6 +324,123 @@ export default function App() {
     showToast('Exported logs JSON. You can commit this to Git!');
   };
 
+  // Export Excel (.xlsx) with Work Logs, Monthly Summary, and Project Summary sheets
+  const handleExportExcel = () => {
+    if (filteredLogs.length === 0) {
+      showToast('No work logs match the current filter to export.');
+      return;
+    }
+
+    const chronological = [...filteredLogs].sort((a, b) => a.date.localeCompare(b.date));
+    const getDayName = (dateStr) => {
+      try {
+        const [y, m, d] = dateStr.split('-').map(Number);
+        return new Date(y, m - 1, d).toLocaleDateString('en-US', { weekday: 'short' });
+      } catch {
+        return '';
+      }
+    };
+
+    const logRows = chronological.map((log) => ({
+      Date: log.date,
+      Day: getDayName(log.date),
+      Project: log.project || '',
+      Category: log.category || '',
+      'Task / Headline': log.title || '',
+      Hours: Number(log.hours) || 0,
+      Status: log.status || '',
+      'Description / Highlights': log.description || '',
+      Blockers: log.blockers || '',
+      Links: (log.links || []).map((l) => `${l.label || 'Link'}: ${l.url}`).join('\n')
+    }));
+
+    const totalHours = chronological.reduce((sum, item) => sum + (parseFloat(item.hours) || 0), 0);
+    logRows.push({
+      Date: 'TOTAL',
+      Day: '',
+      Project: '',
+      Category: '',
+      'Task / Headline': `${chronological.length} tasks`,
+      Hours: Number(totalHours.toFixed(2)),
+      Status: '',
+      'Description / Highlights': '',
+      Blockers: '',
+      Links: ''
+    });
+
+    const monthlyMap = {};
+    const projectMap = {};
+    chronological.forEach((item) => {
+      const hrs = parseFloat(item.hours) || 0;
+      const monthKey = (item.date || '').slice(0, 7) || 'Unknown';
+      if (!monthlyMap[monthKey]) monthlyMap[monthKey] = { tasks: 0, hours: 0 };
+      monthlyMap[monthKey].tasks += 1;
+      monthlyMap[monthKey].hours += hrs;
+
+      const projKey = item.project || 'Unassigned';
+      if (!projectMap[projKey]) projectMap[projKey] = { tasks: 0, hours: 0 };
+      projectMap[projKey].tasks += 1;
+      projectMap[projKey].hours += hrs;
+    });
+
+    const monthlyRows = Object.entries(monthlyMap)
+      .sort(([a], [b]) => a.localeCompare(b))
+      .map(([month, data]) => ({
+        Month: month,
+        Tasks: data.tasks,
+        'Total Hours': Number(data.hours.toFixed(2))
+      }));
+    monthlyRows.push({
+      Month: 'TOTAL',
+      Tasks: chronological.length,
+      'Total Hours': Number(totalHours.toFixed(2))
+    });
+
+    const projectRows = Object.entries(projectMap)
+      .sort(([, a], [, b]) => b.hours - a.hours)
+      .map(([project, data]) => ({
+        Project: project,
+        Tasks: data.tasks,
+        'Total Hours': Number(data.hours.toFixed(2)),
+        'Share %': totalHours > 0 ? `${((data.hours / totalHours) * 100).toFixed(1)}%` : '0.0%'
+      }));
+    projectRows.push({
+      Project: 'TOTAL',
+      Tasks: chronological.length,
+      'Total Hours': Number(totalHours.toFixed(2)),
+      'Share %': '100.0%'
+    });
+
+    const wb = XLSX.utils.book_new();
+    const wsLogs = XLSX.utils.json_to_sheet(logRows);
+    wsLogs['!cols'] = [
+      { wch: 13 },
+      { wch: 7 },
+      { wch: 22 },
+      { wch: 22 },
+      { wch: 46 },
+      { wch: 9 },
+      { wch: 14 },
+      { wch: 60 },
+      { wch: 24 },
+      { wch: 45 }
+    ];
+
+    const wsMonthly = XLSX.utils.json_to_sheet(monthlyRows);
+    wsMonthly['!cols'] = [{ wch: 16 }, { wch: 10 }, { wch: 14 }];
+
+    const wsProjects = XLSX.utils.json_to_sheet(projectRows);
+    wsProjects['!cols'] = [{ wch: 26 }, { wch: 10 }, { wch: 14 }, { wch: 12 }];
+
+    XLSX.utils.book_append_sheet(wb, wsLogs, 'Work Logs');
+    XLSX.utils.book_append_sheet(wb, wsMonthly, 'Monthly Summary');
+    XLSX.utils.book_append_sheet(wb, wsProjects, 'Project Summary');
+
+    const fileName = `a5a-work-logs-${new Date().toISOString().split('T')[0]}.xlsx`;
+    XLSX.writeFile(wb, fileName);
+    showToast(`Exported ${chronological.length} logs to Excel!`);
+  };
+
   // Import JSON
   const handleImportJSON = (e) => {
     const file = e.target.files?.[0];
@@ -481,6 +600,16 @@ export default function App() {
           >
             <Printer size={16} />
             <span>PDF / Print</span>
+          </button>
+
+          <button 
+            className="btn btn-secondary"
+            onClick={handleExportExcel}
+            id="btn-export-excel"
+            title="Download Excel (.xlsx) workbook of filtered logs"
+          >
+            <FileSpreadsheet size={16} />
+            <span>Excel</span>
           </button>
 
           <button 
