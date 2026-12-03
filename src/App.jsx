@@ -32,6 +32,7 @@ import {
 } from 'lucide-react';
 
 const STORAGE_KEY = 'a5a_work_logs_v2';
+const SEED_KEY = 'a5a_work_logs_seed_2026_12_02';
 const THEME_KEY = 'a5a_work_theme';
 
 export default function App() {
@@ -42,6 +43,16 @@ export default function App() {
   const [logs, setLogs] = useState(() => {
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          return parsed;
+        }
+      }
+      if (INITIAL_LOGS.length > 0 && !localStorage.getItem(SEED_KEY)) {
+        localStorage.setItem(SEED_KEY, '1');
+        return INITIAL_LOGS;
+      }
       if (saved) return JSON.parse(saved);
     } catch (e) {
       console.error('Failed to load local storage logs', e);
